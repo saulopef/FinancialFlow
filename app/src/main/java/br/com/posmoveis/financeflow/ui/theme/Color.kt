@@ -2,12 +2,12 @@ package br.com.posmoveis.financeflow.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val RoxoPrimary = Color(0xFF673AB7)
-val RoxoPrimaryLight = Color(0xFF9575CD)
-val RoxoPrimaryDark = Color(0xFF512DA8)
+val PurplePrimary = Color(0xFF673AB7)
+val PurplePrimaryLight = Color(0xFF9575CD)
+val PurplePrimaryDark = Color(0xFF512DA8)
 
-val VerdeReceita = Color(0xFF4CAF50)
-val VermelhoDespesa = Color(0xFFF44336)
+val GreenIncome = Color(0xFF4CAF50)
+val RedExpense = Color(0xFFF44336)
 
 val White = Color(0xFFFFFFFF)
 val Black = Color(0xFF000000)
