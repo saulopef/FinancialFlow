@@ -48,13 +48,18 @@ import br.com.posmoveis.financeflow.ui.theme.BackgroundLight
 import br.com.posmoveis.financeflow.ui.theme.FinanceFlowTheme
 import br.com.posmoveis.financeflow.ui.theme.PurplePrimary
 
+import androidx.lifecycle.viewmodel.compose.viewModel
+import br.com.posmoveis.financeflow.model.Transaction
+import br.com.posmoveis.financeflow.viewmodel.FinanceViewModel
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegisterScreen(
+    viewModel: FinanceViewModel = viewModel(),
     onBackClick: () -> Unit = {},
     onSaveClick: () -> Unit = {}
 ) {
-    var value by remember { mutableStateOf("0,00") }
+    var value by remember { mutableStateOf("0.00") }
     var description by remember { mutableStateOf("") }
     var date by remember { mutableStateOf("10/27/2023") } // Mock initial date
     var transactionType by remember { mutableStateOf(TransactionType.EXPENSE) }
@@ -172,7 +177,17 @@ fun RegisterScreen(
 
             // Save Button
             Button(
-                onClick = onSaveClick,
+                onClick = {
+                    val doubleValue = value.replace(",", ".").toDoubleOrNull() ?: 0.0
+                    val transaction = Transaction(
+                        description = description,
+                        value = doubleValue,
+                        type = transactionType,
+                        date = date
+                    )
+                    viewModel.save(transaction)
+                    onSaveClick()
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),

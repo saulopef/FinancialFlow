@@ -16,11 +16,18 @@ object Register
 
 @Composable
 fun FinanceNavHost() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val application = context.applicationContext as br.com.posmoveis.financeflow.FinanceApplication
+    val db = application.database
+    val viewModel: br.com.posmoveis.financeflow.viewmodel.FinanceViewModel = androidx.lifecycle.viewmodel.compose.viewModel(
+        factory = br.com.posmoveis.financeflow.viewmodel.FinanceViewModelFactory(db.transactionDao())
+    )
     val navController = rememberNavController()
 
     NavHost(navController = navController, startDestination = Statement) {
         composable<Statement> {
             StatementScreen(
+                viewModel = viewModel,
                 onNewTransactionClick = {
                     navController.navigate(Register)
                 }
@@ -28,11 +35,11 @@ fun FinanceNavHost() {
         }
         composable<Register> {
             RegisterScreen(
+                viewModel = viewModel,
                 onBackClick = {
                     navController.popBackStack()
                 },
                 onSaveClick = {
-                    // Logic to be implemented later
                     navController.popBackStack()
                 }
             )

@@ -34,20 +34,19 @@ import br.com.posmoveis.financeflow.ui.theme.BackgroundLight
 import br.com.posmoveis.financeflow.ui.theme.FinanceFlowTheme
 import br.com.posmoveis.financeflow.ui.theme.PurplePrimary
 
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.viewmodel.compose.viewModel
+import br.com.posmoveis.financeflow.viewmodel.FinanceViewModel
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StatementScreen(
+    viewModel: FinanceViewModel = viewModel(),
     onNewTransactionClick: () -> Unit = {}
 ) {
-    // Mock data for preview
-    val transactions = listOf(
-        Transaction(1, "Supermercado", 450.00, TransactionType.EXPENSE, "15/09/2023"),
-        Transaction(2, "Uber", 24.90, TransactionType.EXPENSE, "15/09/2023"),
-        Transaction(3, "Pagamento Recebido", 800.00, TransactionType.INCOME, "14/09/2023"),
-        Transaction(4, "Salário Mensal", 5000.00, TransactionType.INCOME, "05/09/2023"),
-        Transaction(5, "Netflix", 55.90, TransactionType.EXPENSE, "05/09/2023"),
-        Transaction(6, "Amazon", 129.90, TransactionType.EXPENSE, "05/09/2023")
-    )
+    val transactions by viewModel.transactions.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
 
     Scaffold(
         topBar = {
@@ -92,9 +91,9 @@ fun StatementScreen(
         ) {
             item {
                 BalanceCard(
-                    totalBalance = 4250.00,
-                    incomeTotal = 5800.00,
-                    expenseTotal = 1550.00,
+                    totalBalance = uiState.balance,
+                    incomeTotal = uiState.totalIncome,
+                    expenseTotal = uiState.totalExpense,
                     modifier = Modifier.padding(bottom = 16.dp)
                 )
             }
